@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Syed Arshath — Civil Engineer</title>
+<meta name="description" content="Syed Arshath — Civil Engineer | Structural Design • Infrastructure • Project Management" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b1d2a;
+    --card:#0f2b3a;
+    --muted:#9fb0bd;
+    --accent:#f6b042;
+    --glass: rgba(255,255,255,0.04);
+    --maxw:1100px;
+    --radius:12px;
+    color-scheme: dark;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    font-family:Inter,system-ui,Segoe UI,Roboto,Arial;
+    background:linear-gradient(180deg,#071322 0%, #081722 60%);
+    color:#eaf3f7;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    padding:28px;
+    display:flex;
+    justify-content:center;
+  }
+
+  .site{width:100%;max-width:var(--maxw);}
+
+  /* Header / Hero */
+  header{
+    position:relative;
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(2,6,23,0.6);
+    margin-bottom:20px;
+    background:
+      linear-gradient(180deg, rgba(3,10,18,0.55), rgba(3,10,18,0.55)),
+      url('https://images.unsplash.com/photo-1545263246-3b2b28e66f77?q=80&w=1600&auto=format&fit=crop&s=placeholder') center/cover no-repeat;
+  }
+  .hero-inner{
+    display:grid;
+    grid-template-columns:1fr 360px;
+    gap:28px;
+    padding:40px;
+    align-items:center;
+  }
+  .hero-left h1{
+    margin:0;
+    font-size:34px;
+    letter-spacing:-0.5px;
+    line-height:1.02;
+  }
+  .role{
+    color:var(--accent);
+    font-weight:700;
+    margin-top:6px;
+    display:inline-block;
+    background:linear-gradient(90deg, rgba(246,176,66,0.12), rgba(96,165,250,0.06));
+    padding:6px 10px;
+    border-radius:8px;
+    font-size:14px;
+  }
+  .hero-sub{
+    margin-top:12px;
+    color:var(--muted);
+    max-width:60ch;
+    font-size:15px;
+  }
+  .hero-cta{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none;border:0;cursor:pointer;
+  }
+  .btn-primary{background:linear-gradient(90deg,var(--accent),#60a5fa);color:#072022;box-shadow:0 6px 18px rgba(246,176,66,0.12);}
+  .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+  /* profile card */
+  .profile{
+    background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    padding:18px;border-radius:12px;display:flex;flex-direction:column;align-items:center;text-align:center;
+    gap:12px;
+  }
+  .profile img{width:120px;height:120px;border-radius:14px;object-fit:cover;border:3px solid rgba(255,255,255,0.04)}
+  .profile h3{margin:0}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .chip{background:var(--glass);padding:8px 10px;border-radius:999px;font-size:13px;color:var(--muted)}
+
+  /* main sections */
+  main{margin-top:12px}
+  section{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:22px;border-radius:12px;margin-bottom:18px;box-shadow:0 6px 18px rgba(2,6,23,0.45);opacity:0;transform:translateY(20px);transition:all 700ms cubic-bezier(.2,.9,.2,1)}
+  section.show{opacity:1;transform:none}
+
+  .section-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .section-head h2{margin:0;font-size:18px}
+  .muted{color:var(--muted);font-size:14px}
+
+  /* projects grid */
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+  .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:10px;overflow:hidden;cursor:pointer;position:relative;transition:transform .28s ease,box-shadow .28s ease}
+  .card:hover{transform:translateY(-8px);box-shadow:0 18px 50px rgba(2,6,23,0.6)}
+  .card img{width:100%;height:180px;object-fit:cover;display:block}
+  .card-body{padding:12px}
+  .card-body h3{margin:0 0 6px 0;font-size:16px}
+  .card-body p{margin:0;color:var(--muted);font-size:13px}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .skill{background:transparent;padding:8px;border-radius:8px}
+  .skill .label{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px}
+  .bar{height:10px;background:rgba(255,255,255,0.04);border-radius:8px;overflow:hidden}
+  .bar > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent),#60a5fa);border-radius:8px;transition:width 1200ms cubic-bezier(.2,.9,.2,1)}
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:18px}
+  .contact-card{padding:14px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent)}
+  input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;margin-bottom:10px}
+  .note{color:var(--muted);font-size:13px}
+
+  /* footer */
+  footer{text-align:center;color:var(--muted);padding:12px;font-size:13px}
+
+  /* responsive */
+  @media (max-width:980px){
+    .hero-inner{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr}
+  }
+
+  /* lightbox */
+  .lightbox{
+    position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.8);z-index:9999;padding:20px;
+  }
+  .lightbox.show{display:flex}
+  .lightbox img{max-width:1100px;max-height:85vh;border-radius:10px;box-shadow:0 20px 40px rgba(2,6,23,0.8)}
+  .lightbox .caption{margin-top:12px;color:var(--muted);text-align:center}
+
+  /* small niceties */
+  .stats{display:flex;gap:12px;justify-content:space-between;margin-top:12px}
+  .stat{background:rgba(255,255,255,0.03);padding:12px;border-radius:10px;text-align:center;flex:1}
+  .stat h4{margin:0;font-size:20px;color:var(--accent)}
+  .stat p{margin:6px 0 0 0;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+  <div class="site" role="main">
+    <!-- HERO -->
+    <header aria-label="Intro">
+      <div class="hero-inner">
+        <div class="hero-left">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div style="line-height:1">
+              <div class="muted" style="font-size:13px"> Quality Engineer</div>
+              <h1>Syed Arshath<span style="color:var(--accent)"></span></h1>
+            </div>
+          </div>
+          <div class="role" aria-hidden="true">Structural Design • Infrastructure • Project Management</div>
+          <p class="hero-sub">Experienced civil engineer with a focus on sustainable infrastructure and resilient structural solutions. I plan, design, and manage projects from concept to completion.</p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#contact" id="hireBtn">Hire Me</a>
+            <a class="btn btn-ghost" href="#projects">View Projects</a>
+            <a class="btn btn-ghost" href="mailto:johndoe@example.com?subject=Portfolio%20Inquiry">Email</a>
+            <a class="btn btn-ghost" id="downloadResume" href="#" onclick="downloadResume()">Download Resume</a>
+          </div>
+
+          <div class="stats" aria-hidden="true">
+            <div class="stat"><h4>10+</h4><p>Projects</p></div>
+            <div class="stat"><h4>6</h4><p>Years Experience</p></div>
+            <div class="stat"><h4>5</h4><p>Clients</p></div>
+          </div>
+        </div>
+
+        <aside class="profile" aria-label="Profile card">
+          <img src="https://images.unsplash.com/photo-1545249390-5f4b2b6f9bd5?q=80&w=800&auto=format&fit=crop&s=placeholder" alt="Syed Arshath">
+          <h3>Syed Arshath</h3>
+          <div class="muted">Bengaluru, India</div>
+          <div class="chips">
+            <div class="chip">Structural Analysis</div>
+            <div class="chip">AutoCAD</div>
+            <div class="chip">STAAD Pro</div>
+            <div class="chip">Project Mgmt</div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main>
+      <!-- ABOUT -->
+      <section id="about">
+        <div class="section-head"><h2>About</h2><div class="muted">Who I am</div></div>
+        <p class="muted">I design robust, cost-effective structural systems and lead teams to deliver infrastructure on time. My experience includes bridges, residential & commercial complexes, and stormwater management systems. I follow sustainable practices and use modern simulation tools to optimize designs.</p>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects">
+        <div class="section-head"><h2>Projects</h2><div class="muted">Selected works</div></div>
+        <div class="projects-grid" id="projectsGrid" aria-live="polite">
+          <!-- Project cards: click to open lightbox -->
+          <article class="card" tabindex="0" data-title="Urban Bridge Design" data-img="https://images.unsplash.com/photo-1509395176047-4a66953fd231?q=80&w=1400&auto=format&fit=crop&s=placeholder">
+            <img src="https://images.unsplash.com/photo-1509395176047-4a66953fd231?q=80&w=800&auto=format&fit=crop&s=placeholder" alt="Urban Bridge">
+            <div class="card-body">
+              <h3>Urban Bridge Design</h3>
+              <p class="muted">Pedestrian bridge at central park — focus on durability and aesthetics.</p>
+            </div>
+          </article>
+
+          <article class="card" tabindex="0" data-title="Residential Complex" data-img="https://images.unsplash.com/photo-1560448204-ea21b4b2b7c0?q=80&w=1400&auto=format&fit=crop&s=placeholder">
+            <img src="https://images.unsplash.com/photo-1560448204-ea21b4b2b7c0?q=80&w=800&auto=format&fit=crop&s=placeholder" alt="Residential Complex">
+            <div class="card-body">
+              <h3>Residential Complex</h3>
+              <p class="muted">10-building housing complex emphasizing sustainability and cost control.</p>
+            </div>
+          </article>
+
+          <article class="card" tabindex="0" data-title="Water Management System" data-img="https://images.unsplash.com/photo-1581093588401-0b6d1d8af9e1?q=80&w=1400&auto=format&fit=crop&s=placeholder">
+            <img src="https://images.unsplash.com/photo-1581093588401-0b6d1d8af9e1?q=80&w=800&auto=format&fit=crop&s=placeholder" alt="Water Management">
+            <div class="card-body">
+              <h3>Water Management System</h3>
+              <p class="muted">Drainage & flood mitigation system that reduced city waterlogging significantly.</p>
+            </div>
+          </article>
+
+          <article class="card" tabindex="0" data-title="Office Upgrade" data-img="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=1400&auto=format&fit=crop&s=placeholder">
+            <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=800&auto=format&fit=crop&s=placeholder" alt="Office Upgrade">
+            <div class="card-body">
+              <h3>Office Upgrade</h3>
+              <p class="muted">Retrofit of existing office building to improve seismic performance.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SKILLS -->
+      <section id="skills">
+        <div class="section-head"><h2>Skills</h2><div class="muted">Technical & tools</div></div>
+        <div class="skills">
+          <div class="skill">
+            <div class="label"><span>Structural Analysis</span><span>95%</span></div>
+            <div class="bar" data-percent="95"><i></i></div>
+          </div>
+          <div class="skill">
+            <div class="label"><span>AutoCAD / Revit</span><span>88%</span></div>
+            <div class="bar" data-percent="88"><i></i></div>
+          </div>
+          <div class="skill">
+            <div class="label"><span>Project Management</span><span>85%</span></div>
+            <div class="bar" data-percent="85"><i></i></div>
+          </div>
+          <div class="skill">
+            <div class="label"><span>Site Supervision</span><span>90%</span></div>
+            <div class="bar" data-percent="90"><i></i></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <div class="section-head"><h2>Contact</h2><div class="muted">Let's work together</div></div>
+        <div class="contact-grid">
+          <div>
+            <p class="muted">Prefer quick messages? Click below to send an email or download my resume.</p>
+            <div style="display:flex;gap:8px;margin-top:12px">
+              <a class="btn btn-primary" href="mailto:johndoe@example.com?subject=Project%20Inquiry">Email Me</a>
+              <a class="btn btn-ghost" id="resumeBtn2" href="#" onclick="downloadResume()">Resume</a>
+            </div>
+
+            <div style="margin-top:18px">
+              <h4 style="margin:0 0 8px 0">Direct contact</h4>
+              <div class="contact-card contact-info">
+                <div class="muted">Email: johndoe@example.com</div>
+                <div class="muted">Phone: +91 98765 43210</div>
+                <div class="muted">Location: Bengaluru, India</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="contact-card">
+            <form id="contactForm" onsubmit="handleContact(event)">
+              <input id="cname" type="text" placeholder="Your name" required />
+              <input id="cemail" type="email" placeholder="Your email" required />
+              <textarea id="cmsg" rows="5" placeholder="Message" required></textarea>
+              <div style="display:flex;gap:8px">
+                <button type="submit" class="btn btn-primary">Send</button>
+                <button type="button" class="btn btn-ghost" onclick="resetForm()">Reset</button>
+              </div>
+              <p class="note">Form opens email client (no server). To connect a form service, I can add it.</p>
+            </form>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="year"></span> Syed Arshath — Civil Engineer • Built with a single file
+    </footer>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div style="text-align:center">
+      <img id="lightboxImg" alt="Project image">
+      <div class="caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+<script>
+  // set year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // reveal sections on scroll
+  const sections = document.querySelectorAll('section');
+  const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting) e.target.classList.add('show');
+    });
+  }, {threshold: 0.12});
+  sections.forEach(s=>obs.observe(s));
+
+  // animate skill bars when skills section visible
+  const skillBars = document.querySelectorAll('.bar');
+  const skillsSection = document.getElementById('skills');
+  if(skillsSection){
+    const sObs = new IntersectionObserver(entries=>{
+      entries.forEach(en=>{
+        if(en.isIntersecting){
+          skillBars.forEach(bar=>{
+            const pct = bar.getAttribute('data-percent') || '0';
+            bar.querySelector('i').style.width = pct + '%';
+          });
+          sObs.unobserve(skillsSection);
+        }
+      });
+    }, {threshold:0.25});
+    sObs.observe(skillsSection);
+  }
+
+  // lightbox for projects
+  const cards = document.querySelectorAll('.card');
+  const lightbox = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCaption = document.getElementById('lightboxCaption');
+
+  cards.forEach(card=>{
+    card.addEventListener('click', ()=> openLightbox(card));
+    card.addEventListener('keypress', (e)=>{ if(e.key==='Enter') openLightbox(card); });
+  });
+  function openLightbox(card){
+    const src = card.getAttribute('data-img') || card.querySelector('img').src;
+    const title = card.getAttribute('data-title') || card.querySelector('h3').innerText;
+    lbImg.src = src;
+    lbImg.alt = title;
+    lbCaption.textContent = title;
+    lightbox.classList.add('show');
+    lightbox.setAttribute('aria-hidden','false');
+  }
+  lightbox.addEventListener('click', (e)=>{
+    if(e.target === lightbox || e.target === lbImg) { closeLightbox(); }
+  });
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeLightbox(); });
+  function closeLightbox(){
+    lightbox.classList.remove('show');
+    lightbox.setAttribute('aria-hidden','true');
+    lbImg.src = '';
+  }
+
+  // Contact form -> open mailto
+  function handleContact(e){
+    e.preventDefault();
+    const name = document.getElementById('cname').value.trim();
+    const email = document.getElementById('cemail').value.trim();
+    const msg = document.getElementById('cmsg').value.trim();
+    if(!name||!email||!msg) return alert('Please fill all fields');
+    const subject = encodeURIComponent('Portfolio contact from ' + name);
+    const body = encodeURIComponent(msg + '\\n\\n' + 'From: ' + name + ' (' + email + ')');
+    window.location.href = `mailto:johndoe@example.com?subject=${subject}&body=${body}`;
+  }
+  function resetForm(){ document.getElementById('contactForm').reset(); }
+
+  // Dummy resume download: creates a small PDF-like blob (for demo)
+  function downloadResume(){
+    // create a tiny PDF-like text file (since we can't create real PDF reliably client-side here)
+    const text = "Syed Arshath\\nCivil Engineer\\n\\nExperience:\\n- Structural Design\\n- Infrastructure Projects\\n- Project Management\\n";
+    const blob = new Blob([text], {type: 'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'John-Doe-Resume.txt'; // replace .txt with .pdf if you upload a real PDF and set href accordingly
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  // small accessibility: focus first section when pressing Hire
+  document.getElementById('hireBtn').addEventListener('click', (e)=>{
+    e.preventDefault();
+    document.getElementById('contact').scrollIntoView({behavior:'smooth', block:'start'});
+    document.getElementById('cname').focus();
+  });
+</script>
+</body>
+</html>
